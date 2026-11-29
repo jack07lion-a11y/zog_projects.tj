@@ -125,8 +125,13 @@
   "dv.course": "Kurs",
   "dv.insta": "Insta",
   "dv.chat": "Chat",
+  "dv.play": "Shohnoma",
+  "dv.tg": "Kanal",
+  "dv.playsay": "Shohnoma: o'yinni Telegram'da o'ynang yoki yuklab oling",
+  "dv.tgsay": "TAJ Game Industry Telegram kanali",
+  "dv.igsay": "TAJ Game Industry Instagram sahifasi",
+  "dv.name": "TAJ Game Industry",
   "dv.back": "Orqaga",
-  "dv.soon": "Yaqinda",
 
   "footer.rights": "Barcha huquqlar himoyalangan."
 };

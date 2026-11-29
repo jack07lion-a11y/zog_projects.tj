@@ -9,16 +9,17 @@ Z.noDock = true;
   var A = (window.SCENE_ASSETS || {}).dev;
 
   /* Тугмалар (тартиб: биринчи қатор чапдан ўнгга, кейин иккинчи қатор). Ортиқча тугмани ўчириш: қаторни олиб ташланг; янгисини қўшиш: қатор қўшинг.
-     key — қисқа ёзув, aria — тўлиқ матн (терилади), logo — иконка, wa — WhatsApp хабар матни, ig — Instagram, off — ҳали ишламайди */
+     key — қисқа ёзув, aria — тўлиқ матн (терилади), logo — иконка, wa — WhatsApp хабар матни, ig — Instagram, tg — Телеграм канал, off — ҳали ишламайди */
   var KEYS = [
     { key: "dv.game", aria: "opt.order.game", logo: "game", wa: "wa.game" },
     { key: "dv.app", aria: "opt.order.app", logo: "dev", wa: "wa.app" },
     { key: "dv.web", aria: "opt.order.webapp", logo: "code", wa: "wa.webapp" },
     { key: "dv.site", aria: "opt.order.site", logo: "browser", wa: "wa.site" },
     { key: "dv.course", aria: "opt.course.dev", logo: "book", wa: "wa.course.dev" },
-    { key: "dv.insta", aria: "opt.watch.dev", logo: "ig", ig: true },
+    { key: "dv.insta", aria: "dv.igsay", logo: "ig", ig: true },
     { key: "dv.chat", aria: "order.wa", logo: "wa", wa: "order.wa.text", phone: true },
-    { key: "dv.soon", aria: "opt.play", logo: "playc", off: true }
+    { key: "dv.play", aria: "dv.playsay", logo: "game", tg: true },
+    { key: "dv.tg", aria: "dv.tgsay", logo: "tg", tg: true }
   ];
 
   Z.register("dev", function () {
@@ -30,13 +31,13 @@ Z.noDock = true;
       var inner = '<span class="dk-i">' + Z.ICON[k.logo] + '</span><span class="dk-t">' + e(t(k.key)) + "</span>";
       var full = t(k.aria) + (k.phone ? " · " + S.phoneDisplay : "");
       if (k.off) return '<span class="dkey off" style="' + st + '" role="img" aria-label="' + e(full) + '" data-say="' + e(full) + '">' + inner + "</span>";
-      var href = k.ig ? S.instagram.dev : Z.waLink(t(k.wa));
+      var href = k.ig ? S.instagram.dev : k.tg ? S.devTelegram : Z.waLink(t(k.wa));
       return '<a class="dkey" style="' + st + '" href="' + e(href) + '" target="_blank" rel="noopener" aria-label="' + e(full) + '" data-say="' + e(full) + '">' + inner + "</a>";
     }).join("");
     var img = '<img alt="" decoding="async" width="' + A.iw + '" height="' + A.ih + '" sizes="' + e(A.sizes) + '" data-src="' + e(A.src) + '" data-srcset="' + e(A.srcset) + '">';
     return '<h1 class="sr">' + e(t("nav.dev")) + '</h1><p class="sr">' + e(t("dev.lead")) + "</p>" +
       '<div class="stage dscene' + (Z.fromLang ? " still" : "") + '" id="stage" data-scene="dev"><div class="boot" aria-hidden="true"><i></i></div>' +
-      '<div class="canvas" id="cv"><div class="dcont" id="dcont"><div class="dcap" id="dcap" aria-hidden="true"><span id="dcapt"></span><i class="dcur"></i></div>' +
+      '<div class="canvas" id="cv"><div class="dcont" id="dcont"><img class="dlogo" src="assets/dev/tj-logo.webp" alt="' + e(S.devName) + '" width="96" height="96" decoding="async"><div class="dcap" id="dcap" aria-hidden="true"><span id="dcapt"></span><i class="dcur"></i></div>' +
       '<div class="dkb" id="dkb">' + img + keys + "</div>" +
       '<button type="button" class="dback" id="dback" aria-label="' + e(t("dv.back")) + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 5H9l-6.5 7L9 19h12a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1z"/><path d="m15.5 9.5-5 5M10.5 9.5l5 5"/></svg></button>' +
       "</div></div></div>";
@@ -50,13 +51,13 @@ Z.noDock = true;
     if (ih > H * 0.9) { ih = H * 0.9; iw = ih * A.ar; }
     kb.style.cssText = "left:" + ((W - iw) / 2).toFixed(1) + "px;top:" + (H - ih).toFixed(1) + "px;width:" + iw.toFixed(1) + "px;height:" + ih.toFixed(1) + "px;--kw:" + iw.toFixed(1) + "px";
     var gap = H - ih;
-    cap.style.top = Math.max(10, gap * 0.45 - 12).toFixed(1) + "px";
+    cap.style.top = "68px";
     /* Яқинлаштириш: 10 та тўқ сариқ тугма блоки экран энини тўлдиради. Блок маркази экранда юқорироқда туради */
     var bx0 = 1e9, by0 = 1e9, bx1 = 0, by1 = 0;
     A.keys.forEach(function (b) { bx0 = Math.min(bx0, b[0]); by0 = Math.min(by0, b[1]); bx1 = Math.max(bx1, b[2]); by1 = Math.max(by1, b[3]); });
     var k = iw / A.iw, ocx = (bx0 + bx1) / 2 * k, ocy = (by0 + by1) / 2 * k;
     var zs = Math.min(0.94 * W / ((bx1 - bx0) * k), 2.6);
-    var tx = W / 2 - ((W - iw) / 2 + ocx), ty = Math.max(H * 0.3, 118 + (by1 - by0) * k * zs / 2) - ((H - ih) + ocy);
+    var tx = W / 2 - ((W - iw) / 2 + ocx), ty = Math.max(H * 0.3, 140 + (by1 - by0) * k * zs / 2) - ((H - ih) + ocy);
     kb.style.setProperty("--ox", ocx.toFixed(1) + "px"); kb.style.setProperty("--oy", ocy.toFixed(1) + "px");
     kb.style.setProperty("--zx", tx.toFixed(1) + "px"); kb.style.setProperty("--zy", ty.toFixed(1) + "px"); kb.style.setProperty("--zs", zs.toFixed(3));
   }
@@ -123,7 +124,7 @@ Z.noDock = true;
     if (!stage || stage.getAttribute("data-scene") !== "dev") return;
     cv = stage.querySelector("#cv"); cont = stage.querySelector("#dcont"); kb = cont.querySelector("#dkb"); cap = cont.querySelector("#dcap"); capt = cont.querySelector("#dcapt");
     layout(); bind();
-    idleText = Z.t("nav.dev");
+    idleText = Z.S.devName;
     Z.waitImages([kb.querySelector("img")], function () {
       requestAnimationFrame(function () {
         stage.classList.add("ready");

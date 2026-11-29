@@ -125,8 +125,13 @@
   "dv.course": "Курс",
   "dv.insta": "Инста",
   "dv.chat": "Чат",
+  "dv.play": "Шоҳнома",
+  "dv.tg": "Канал",
+  "dv.playsay": "Шоҳнома: бозиро дар Telegram бозӣ кунед ё боргирӣ кунед",
+  "dv.tgsay": "Канали Telegram-и TAJ Game Industry",
+  "dv.igsay": "Саҳифаи Instagram-и TAJ Game Industry",
+  "dv.name": "TAJ Game Industry",
   "dv.back": "Бозгашт",
-  "dv.soon": "Ба зудӣ",
 
   "footer.rights": "Ҳамаи ҳуқуқҳо ҳифз шудаанд."
 };

@@ -125,8 +125,13 @@
   "dv.course": "Курс",
   "dv.insta": "Инста",
   "dv.chat": "Чат",
+  "dv.play": "Шохнома",
+  "dv.tg": "Канал",
+  "dv.playsay": "Шохнома: играйте или скачайте игру в Telegram",
+  "dv.tgsay": "Telegram-канал TAJ Game Industry",
+  "dv.igsay": "Instagram TAJ Game Industry",
+  "dv.name": "TAJ Game Industry",
   "dv.back": "Назад",
-  "dv.soon": "Скоро",
 
   "footer.rights": "Все права защищены."
 };

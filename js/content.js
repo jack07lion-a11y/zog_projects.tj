@@ -57,8 +57,12 @@ window.SITE = {
   instagram: {
     animations: "https://www.instagram.com/zog_animations",
     promotions: "https://www.instagram.com/zog_promotions",
-    dev: "https://www.instagram.com/zog_dev"
-  }
+    dev: "https://www.instagram.com/tajgameindustry_official"
+  },
+
+  /* Dev & Game йўналиши — "TAJ Game Industry": унинг Телеграм канали (ичида "Шоҳнома" ўйини: ўйнаш ва юклаб олиш) */
+  devName: "TAJ Game Industry",
+  devTelegram: "https://t.me/tajgameindustry_official"
 };
 
 /* ---------- 2. ИШЛАР (Анимация ва Промоушн саҳифаларидаги карточкалар) ----------

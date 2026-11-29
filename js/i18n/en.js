@@ -125,8 +125,13 @@
   "dv.course": "Course",
   "dv.insta": "Insta",
   "dv.chat": "Chat",
+  "dv.play": "Shohnoma",
+  "dv.tg": "Channel",
+  "dv.playsay": "Shohnoma: play or download the game on Telegram",
+  "dv.tgsay": "TAJ Game Industry Telegram channel",
+  "dv.igsay": "TAJ Game Industry on Instagram",
+  "dv.name": "TAJ Game Industry",
   "dv.back": "Back",
-  "dv.soon": "Soon",
 
   "footer.rights": "All rights reserved."
 };

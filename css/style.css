@@ -585,3 +585,6 @@ html.nos body::after { animation: none; will-change: auto; }   /* бош саҳ�
 @media (prefers-reduced-motion: reduce) { .dkb, .dback { transition: none !important; } }
 .dkey.sel::before { opacity: .38; }
 .dkey.sel { transform: translateY(calc(var(--kw) * .006)) scale(.96); transition-delay: 0s; }
+.dlogo { position: absolute; left: 50%; top: 8px; width: 56px; height: 56px; margin-left: -28px; border-radius: 50%; background: #fff; object-fit: cover;
+  box-shadow: 0 6px 18px rgba(18, 21, 32, .28), 0 0 0 2px rgba(255, 243, 223, .85); opacity: 0; transform: scale(.7); transition: opacity .5s ease, transform .6s var(--spring, ease); pointer-events: none; }
+.stage.typing .dlogo { opacity: 1; transform: none; }
